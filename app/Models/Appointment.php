@@ -39,7 +39,7 @@ class Appointment extends Model
 
     public function payments(): HasMany     { return $this->hasMany(Payment::class); }
     public function transactions(): HasMany { return $this->hasMany(Transaction::class); }
-    public function vitalSign(): HasOne     { return $this->hasOne(VitalSign::class); }
+    public function vitalSigns(): HasMany   { return $this->hasMany(VitalSign::class); }
     public function review(): HasOne        { return $this->hasOne(Review::class); }
 
     public function medicalDocuments(): MorphMany

@@ -18,7 +18,7 @@ class TriageQueueWidget extends TableWidget
             ->query(
                 Appointment::query()->today()
                     ->where('status', AppointmentStatus::Confirmed->value)
-                    ->whereDoesntHave('vitalSign')
+                    ->whereDoesntHave('vitalSigns')
                     ->orderBy('start_time')
             )
             ->columns([
@@ -38,7 +38,7 @@ class TriageQueueWidget extends TableWidget
                         \Filament\Forms\Components\Textarea::make('notes')->label('توضیحات'),
                     ])
                     ->action(function (Appointment $record, array $data) {
-                        $record->vitalSign()->create([...$data, 'recorded_by' => auth()->id()]);
+                        $record->vitalSigns()->create([...$data, 'recorded_by' => auth()->id()]);
                     }),
             ]);
     }
