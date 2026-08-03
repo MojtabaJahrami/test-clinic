@@ -2,11 +2,11 @@
 
 namespace App\Filament\Resources\PatientProfiles;
 
+use App\Filament\Forms\Components\JalaliDatePicker;
 use App\Filament\Resources\PatientProfiles\Pages;
 use App\Filament\Resources\PatientProfiles\RelationManagers;
 use App\Models\PatientProfile;
 use Filament\Actions;
-use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -36,7 +36,7 @@ class PatientProfileResource extends Resource
             Section::make('پرونده بیمار')->columns(2)->schema([
                 Select::make('user_id')->label('کاربر')
                     ->relationship('user', 'name')->searchable()->preload(),
-                DatePicker::make('birth_date')->label('تاریخ تولد'),
+                JalaliDatePicker::make('birth_date')->label('تاریخ تولد')->allowPastDates(),
                 TextInput::make('blood_group')->label('گروه خونی'),
                 TextInput::make('insurance_type')->label('نوع بیمه'),
                 Textarea::make('medical_history')->label('سابقه پزشکی')->columnSpanFull()->rows(4),

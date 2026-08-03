@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use BokshornIt\FilamentActivityTimeline\Contracts\ProvidesActivityTitle;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class DoctorProfile extends Model
+class DoctorProfile extends Model implements ProvidesActivityTitle
 {
     protected $fillable = [
         'user_id', 'specialty_id', 'medical_license_number',
@@ -25,6 +26,18 @@ class DoctorProfile extends Model
 
     public function user(): BelongsTo        { return $this->belongsTo(User::class); }
     public function specialty(): BelongsTo    { return $this->belongsTo(Specialty::class); }
+
+    /**
+     * نام پزشک در گزارش فعالیت‌های نوبت (نمایش doctor_profile_id به‌جای شناسه).
+     */
+    public function activityTitle(): ?string
+    {
+        $name = $this->user?->name;
+        $specialty = $this->specialty?->name;
+
+        return trim(($name ?? '') . ($specialty ? ' (' . $specialty . ')' : ''))
+            ?: null;
+    }
 
     public function schedules(): HasMany         { return $this->hasMany(Schedule::class); }
     public function scheduleOverrides(): HasMany { return $this->hasMany(ScheduleOverride::class); }

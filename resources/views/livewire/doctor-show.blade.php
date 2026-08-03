@@ -78,7 +78,7 @@
                     <div class="mt-5">
                         <p class="text-sm font-semibold text-navy mb-3">ساعت‌های خالی</p>
                         <div wire:loading.remove wire:target="selectedDate" class="grid grid-cols-3 gap-2">
-                            @forelse ($slots as $slot)
+                            @forelse ($availableSlots as $slot)
                                 <button wire:click="selectSlot('{{ $slot->start }}')"
                                         class="py-2.5 rounded-xl border text-sm font-semibold font-fa-num transition-all
                                                {{ ($selectedSlot ?? null) === $slot->start

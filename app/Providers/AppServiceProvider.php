@@ -9,10 +9,12 @@ use App\Models\WaitingList;
 use App\Observers\AppointmentObserver;
 use App\Observers\ReviewObserver;
 use App\Observers\WaitingListObserver;
+use App\Policies\ActivityPolicy;
 use App\Policies\AppointmentPolicy;
 use App\Policies\UserPolicy;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Spatie\Activitylog\Models\Activity;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -37,6 +39,7 @@ class AppServiceProvider extends ServiceProvider
         // ثبت Policyها
         Gate::policy(Appointment::class, AppointmentPolicy::class);
         Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(Activity::class, ActivityPolicy::class);
 
         // لایه دفاعی: حتی اگر فیلد role در فرم غیرفعال باشد، کاربر غیرمدیر
         // نباید بتواند مقدار آن را از طریق ارسال فرم جعل کرده و تغییر دهد.

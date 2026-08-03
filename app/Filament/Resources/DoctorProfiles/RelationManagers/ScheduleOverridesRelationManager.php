@@ -2,8 +2,8 @@
 
 namespace App\Filament\Resources\DoctorProfiles\RelationManagers;
 
+use App\Filament\Forms\Components\JalaliDatePicker;
 use Filament\Actions;
-use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\TimePicker;
 use Filament\Forms\Components\Toggle;
@@ -21,7 +21,7 @@ class ScheduleOverridesRelationManager extends RelationManager
     public function form(Schema $schema): Schema
     {
         return $schema->components([
-            DatePicker::make('date')->label('تاریخ')->required(),
+            JalaliDatePicker::make('date')->label('تاریخ')->required()->allowPastDates(),
             Toggle::make('is_available')->label('شیفت اضافه است؟ (خاموش = تعطیل)')
                 ->live()->default(false),
             TimePicker::make('start_time')->label('شروع')->seconds(false)

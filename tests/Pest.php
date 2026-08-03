@@ -40,7 +40,7 @@ expect()->extend('toBeOne', function () {
 function makeDoctor(): \App\Models\DoctorProfile
 {
     $user = \App\Models\User::factory()->create(['role' => 'doctor']);
-    $spec = \App\Models\Specialty::create(['name' => 'عمومی', 'slug' => 'general']);
+    $spec = \App\Models\Specialty::firstOrCreate(['slug' => 'general'], ['name' => 'عمومی']);
 
     return \App\Models\DoctorProfile::create([
         'user_id'                => $user->id,

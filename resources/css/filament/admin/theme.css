@@ -1,0 +1,7 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../vendor/bokshorn-it/filament-activity-timeline/resources/**/*.blade.php';
+
+/* اسکن کامپوننت‌های فرم سفارشی پنل (مثل JalaliDatePicker) تا کلاس‌های Tailwind
+   مثل grid / grid-cols-7 / aspect-square / absolute در خروجی theme.css تولید شوند. */
+@source '../../../views/filament/**/*.blade.php';

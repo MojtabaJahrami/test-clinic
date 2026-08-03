@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use BokshornIt\FilamentActivityTimeline\ActivityTimelinePlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -33,6 +34,7 @@ class AdminPanelProvider extends PanelProvider
                 'danger'    => Color::hex('#E53E3E'),
             ])
             ->font('Vazirmatn')
+            ->viteTheme('resources/css/filament/admin/theme.css')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
@@ -41,6 +43,14 @@ class AdminPanelProvider extends PanelProvider
                 \App\Filament\Widgets\WeeklyIncomeChart::class,
                 \App\Filament\Widgets\TriageQueueWidget::class,
             ])
+            ->plugin(
+                ActivityTimelinePlugin::make()
+                    ->navigationGroup('نوبت‌دهی')
+                    ->navigationIcon('heroicon-o-clock')
+                    ->navigationSort(99)
+                    ->placeholder('—')
+                    ->modifyQueryUsing(fn ($query) => $query->where('log_name', 'appointment'))
+            )
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -54,6 +64,11 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+            // اسکریپت تقویم شمسی برای فیلد JalaliDatePicker — قبل از Alpine (در HEAD) بارگذاری می‌شود.
+            ->renderHook(
+                \Filament\View\PanelsRenderHook::HEAD_START,
+                fn (): string => '<script src="' . asset('js/jalali-date-picker.js') . '"></script>',
+            );
     }
 }

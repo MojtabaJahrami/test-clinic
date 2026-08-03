@@ -9,10 +9,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Spatie\Activitylog\Models\Concerns\LogsActivity;
-use Spatie\Activitylog\Support\LogOptions;
+use BokshornIt\FilamentActivityTimeline\Contracts\ProvidesActivityTitle;
+use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\Activitylog\LogOptions;
 
-class Appointment extends Model
+class Appointment extends Model implements ProvidesActivityTitle
 {
     use LogsActivity;
 
@@ -65,6 +66,13 @@ class Appointment extends Model
         );
     }
 
+    public function endsAt(): Carbon
+    {
+        return Carbon::parse(
+            $this->appointment_date->format('Y-m-d') . ' ' . $this->end_time
+        );
+    }
+
     public function isCancellableByPatient(): bool
     {
         return in_array($this->status, [AppointmentStatus::Pending, AppointmentStatus::Confirmed], true)
@@ -77,11 +85,28 @@ class Appointment extends Model
         return max(0, $fee - (int) $this->discount_amount);
     }
 
+    /**
+     * عنوان نوبت در گزارش فعالیت‌ها (صفحه‌ی رویدادها و تایم‌لاین).
+     */
+    public function activityTitle(): ?string
+    {
+        $patient = $this->patientProfile?->user?->name
+            ?? $this->guest_name;
+
+        return 'نوبت #' . $this->id . ($patient ? ' — ' . $patient : '');
+    }
+
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logOnly(['status', 'cancellation_reason'])
+            ->logOnly([
+                'appointment_date', 'start_time', 'end_time', 'status',
+                'notes', 'medical_notes', 'discount_amount', 'cancellation_reason',
+                'doctor_profile_id', 'patient_profile_id',
+                'guest_name', 'guest_mobile',
+            ])
             ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
             ->useLogName('appointment');
     }
 }
