@@ -26,10 +26,13 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
-            'mobile' => '09' . fake()->unique()->numerify('#########'),
+            'mobile' => '09'.fake()->unique()->numerify('#########'),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            // پیش‌فرض دیتابیس true است، اما مدلِ تازه‌ساخته‌شده تا وقتی از دیتابیس
+            // دوباره خوانده نشود این مقدار را ندارد و canAccessPanel به آن تکیه می‌کند.
+            'is_active' => true,
             'remember_token' => Str::random(10),
         ];
     }

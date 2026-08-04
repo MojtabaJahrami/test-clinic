@@ -6,14 +6,14 @@ enum TransactionStatus: string
 {
     case Pending = 'pending';
     case Success = 'success';
-    case Failed  = 'failed';
+    case Failed = 'failed';
 
     public function label(): string
     {
         return match ($this) {
             self::Pending => 'در جریان',
             self::Success => 'موفق',
-            self::Failed  => 'ناموفق',
+            self::Failed => 'ناموفق',
         };
     }
 
@@ -22,7 +22,7 @@ enum TransactionStatus: string
         return match ($this) {
             self::Pending => 'warning',
             self::Success => 'success',
-            self::Failed  => 'danger',
+            self::Failed => 'danger',
         };
     }
 }

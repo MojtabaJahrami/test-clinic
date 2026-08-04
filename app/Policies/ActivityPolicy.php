@@ -2,7 +2,9 @@
 
 namespace App\Policies;
 
+use App\Enums\Permission;
 use App\Models\User;
+use App\Policies\Concerns\ChecksPermissions;
 use Spatie\Activitylog\Models\Activity;
 
 /**
@@ -11,19 +13,21 @@ use Spatie\Activitylog\Models\Activity;
  */
 class ActivityPolicy
 {
-    protected function isStaff(User $user): bool
+    use ChecksPermissions;
+
+    protected function canRead(User $user): bool
     {
-        return in_array($user->role->value, ['admin', 'secretary', 'doctor', 'nurse']);
+        return $this->allows($user, Permission::ReportsView);
     }
 
     public function viewAny(User $user): bool
     {
-        return $this->isStaff($user);
+        return $this->canRead($user);
     }
 
     public function view(User $user, Activity $activity): bool
     {
-        return $this->isStaff($user);
+        return $this->canRead($user);
     }
 
     public function create(User $user): bool

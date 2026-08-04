@@ -4,20 +4,20 @@ namespace App\Enums;
 
 enum Role: string
 {
-    case Admin     = 'admin';
-    case Doctor    = 'doctor';
+    case Admin = 'admin';
+    case Doctor = 'doctor';
     case Secretary = 'secretary';
-    case Nurse     = 'nurse';
-    case Patient   = 'patient';
+    case Nurse = 'nurse';
+    case Patient = 'patient';
 
     public function label(): string
     {
         return match ($this) {
-            self::Admin     => 'مدیر کلینیک',
-            self::Doctor    => 'پزشک',
+            self::Admin => 'مدیر کلینیک',
+            self::Doctor => 'پزشک',
             self::Secretary => 'منشی',
-            self::Nurse     => 'پرستار',
-            self::Patient   => 'بیمار',
+            self::Nurse => 'پرستار',
+            self::Patient => 'بیمار',
         };
     }
 

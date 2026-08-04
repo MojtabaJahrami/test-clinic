@@ -6,7 +6,7 @@ use Filament\Support\Contracts\HasLabel;
 
 enum AppointmentStatus: string implements HasLabel
 {
-    case Pending   = 'pending';
+    case Pending = 'pending';
     case Confirmed = 'confirmed';
     case Completed = 'completed';
     case Cancelled = 'cancelled';
@@ -20,7 +20,7 @@ enum AppointmentStatus: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            self::Pending   => 'در انتظار',
+            self::Pending => 'در انتظار',
             self::Confirmed => 'تأیید شده',
             self::Completed => 'انجام شده',
             self::Cancelled => 'لغو شده',
@@ -31,7 +31,7 @@ enum AppointmentStatus: string implements HasLabel
     public function color(): string
     {
         return match ($this) {
-            self::Pending   => 'warning',
+            self::Pending => 'warning',
             self::Confirmed => 'info',
             self::Completed => 'success',
             self::Cancelled => 'danger',

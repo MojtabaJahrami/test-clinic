@@ -2,46 +2,23 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Admin\Pages\Dashboard;
+use App\Filament\Concerns\ClinicPanel;
 use BokshornIt\FilamentActivityTimeline\ActivityTimelinePlugin;
-use Filament\Http\Middleware\Authenticate;
-use Filament\Http\Middleware\DisableBladeIconComponents;
-use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
-use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
-use Illuminate\Cookie\Middleware\EncryptCookies;
-use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
-use Illuminate\Routing\Middleware\SubstituteBindings;
-use Illuminate\Session\Middleware\AuthenticateSession;
-use Illuminate\Session\Middleware\StartSession;
-use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
 {
+    use ClinicPanel;
+
     public function panel(Panel $panel): Panel
     {
-        return $panel
-            ->default()
-            ->id('admin')
-            ->path('admin')
-            ->login()
-            ->colors([
-                'primary'   => Color::hex('#1E4A7A'),
-                'secondary' => Color::hex('#2C9A8F'),
-                'success'   => Color::hex('#38A169'),
-                'warning'   => Color::hex('#FF8C42'),
-                'danger'    => Color::hex('#E53E3E'),
-            ])
-            ->font('Vazirmatn')
-            ->viteTheme('resources/css/filament/admin/theme.css')
-            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
-            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
-            ->widgets([
-                \App\Filament\Widgets\TodayStatsWidget::class,
-                \App\Filament\Widgets\WeeklyIncomeChart::class,
-                \App\Filament\Widgets\TriageQueueWidget::class,
+        $panel = $this->basePanel($panel, 'admin')->default();
+
+        return $this->discoverPanel($panel, 'Admin')
+            ->pages([
+                Dashboard::class,
             ])
             ->plugin(
                 ActivityTimelinePlugin::make()
@@ -50,25 +27,6 @@ class AdminPanelProvider extends PanelProvider
                     ->navigationSort(99)
                     ->placeholder('—')
                     ->modifyQueryUsing(fn ($query) => $query->where('log_name', 'appointment'))
-            )
-            ->middleware([
-                EncryptCookies::class,
-                AddQueuedCookiesToResponse::class,
-                StartSession::class,
-                AuthenticateSession::class,
-                ShareErrorsFromSession::class,
-                VerifyCsrfToken::class,
-                SubstituteBindings::class,
-                DisableBladeIconComponents::class,
-                DispatchServingFilamentEvent::class,
-            ])
-            ->authMiddleware([
-                Authenticate::class,
-            ])
-            // اسکریپت تقویم شمسی برای فیلد JalaliDatePicker — قبل از Alpine (در HEAD) بارگذاری می‌شود.
-            ->renderHook(
-                \Filament\View\PanelsRenderHook::HEAD_START,
-                fn (): string => '<script src="' . asset('js/jalali-date-picker.js') . '"></script>',
             );
     }
 }

@@ -4,20 +4,20 @@ namespace App\Enums;
 
 enum DocumentType: string
 {
-    case Lab          = 'lab';
-    case Imaging      = 'imaging';
-    case Letter       = 'letter';
+    case Lab = 'lab';
+    case Imaging = 'imaging';
+    case Letter = 'letter';
     case Prescription = 'prescription';
-    case Other        = 'other';
+    case Other = 'other';
 
     public function label(): string
     {
         return match ($this) {
-            self::Lab          => 'آزمایش',
-            self::Imaging      => 'تصویربرداری',
-            self::Letter       => 'نامه پزشک',
+            self::Lab => 'آزمایش',
+            self::Imaging => 'تصویربرداری',
+            self::Letter => 'نامه پزشک',
             self::Prescription => 'نسخه',
-            self::Other        => 'سایر',
+            self::Other => 'سایر',
         };
     }
 

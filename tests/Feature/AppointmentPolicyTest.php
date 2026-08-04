@@ -1,7 +1,9 @@
 <?php
 
 use App\Models\Appointment;
+use App\Models\DoctorProfile;
 use App\Models\PatientProfile;
+use App\Models\Specialty;
 use App\Models\User;
 
 it('patient can only view own appointments', function () {
@@ -45,8 +47,8 @@ it('admin can view and update any appointment', function () {
 it('doctor can only view own appointments', function () {
     $otherDoctor = makeDoctor();
     $doctorUser = User::factory()->create(['role' => 'doctor']);
-    $spec = \App\Models\Specialty::first() ?? \App\Models\Specialty::create(['name' => 'تست', 'slug' => 'test']);
-    $myDoctor = \App\Models\DoctorProfile::create([
+    $spec = Specialty::first() ?? Specialty::create(['name' => 'تست', 'slug' => 'test']);
+    $myDoctor = DoctorProfile::create([
         'user_id' => $doctorUser->id, 'specialty_id' => $spec->id,
         'medical_license_number' => '99999', 'is_active' => true,
     ]);

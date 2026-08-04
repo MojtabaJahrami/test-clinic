@@ -2,15 +2,12 @@
 
 use App\Enums\AppointmentStatus;
 use App\Models\Appointment;
-use App\Models\DoctorProfile;
 use App\Models\Schedule;
-use App\Models\Specialty;
-use App\Models\User;
 use App\Services\SlotService;
 use Carbon\Carbon;
 
 beforeEach(function () {
-    $this->service = new SlotService();
+    $this->service = new SlotService;
 });
 
 it('generates correct number of slots for a shift', function () {

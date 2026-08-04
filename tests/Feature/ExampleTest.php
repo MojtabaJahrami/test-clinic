@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    // صفحه‌ی نخست تخصص‌ها را از دیتابیس می‌خواند، پس جداول باید مهاجرت شده باشند.
+    use RefreshDatabase;
+
     /**
      * A basic test example.
      */

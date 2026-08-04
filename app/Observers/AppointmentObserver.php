@@ -21,7 +21,9 @@ class AppointmentObserver
 
     public function updated(Appointment $appointment): void
     {
-        if (! $appointment->wasChanged('status')) return;
+        if (! $appointment->wasChanged('status')) {
+            return;
+        }
 
         match ($appointment->status) {
             AppointmentStatus::Confirmed => $this->onConfirmed($appointment),

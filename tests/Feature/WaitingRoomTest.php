@@ -9,10 +9,10 @@ function makeAppointment(int $doctorId, string $start, string $end, string $stat
 {
     return Appointment::create(array_merge([
         'doctor_profile_id' => $doctorId,
-        'appointment_date'  => today()->format('Y-m-d'),
-        'start_time'        => $start,
-        'end_time'          => $end,
-        'status'            => $status,
+        'appointment_date' => today()->format('Y-m-d'),
+        'start_time' => $start,
+        'end_time' => $end,
+        'status' => $status,
     ], $extra));
 }
 
@@ -38,7 +38,7 @@ it('marks the appointment covering the current time as in-visit', function () {
     $doctor = makeDoctor();
 
     $current = makeAppointment($doctor->id, now()->subMinutes(5)->format('H:i'), now()->addMinutes(10)->format('H:i'));
-    $next    = makeAppointment($doctor->id, now()->addMinutes(10)->format('H:i'), now()->addMinutes(25)->format('H:i'));
+    $next = makeAppointment($doctor->id, now()->addMinutes(10)->format('H:i'), now()->addMinutes(25)->format('H:i'));
 
     $queue = Livewire::test(WaitingRoom::class)->instance()->doctorQueues()[$doctor->id];
 
@@ -51,7 +51,7 @@ it('reports the queue position for a tracked mobile number', function () {
 
     makeAppointment($doctor->id, now()->subMinutes(5)->format('H:i'), now()->addMinutes(10)->format('H:i'));
     makeAppointment($doctor->id, now()->addMinutes(10)->format('H:i'), now()->addMinutes(25)->format('H:i'), 'confirmed', [
-        'guest_name'   => 'مریم رضایی',
+        'guest_name' => 'مریم رضایی',
         'guest_mobile' => '09121112233',
     ]);
 
